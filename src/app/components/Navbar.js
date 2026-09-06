@@ -60,7 +60,7 @@ export default function Navbar() {
           ))}
           <li>
             <a
-              href="/Fahad-Karim-CV.pdf"
+              href="/Fahad-Karim-CV.docx"
               className="text-sm px-4 py-1.5 rounded-full border border-zinc-700 text-zinc-300 hover:border-zinc-500 hover:text-white transition-all duration-200"
             >
               Resume
@@ -112,7 +112,7 @@ export default function Navbar() {
               ))}
               <li>
                 <a
-                  href="/Fahad-Karim-CV.pdf"
+                  href="/Fahad-Karim-CV.docx"
                   className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
                 >
                   Resume

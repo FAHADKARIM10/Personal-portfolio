@@ -6,35 +6,28 @@ import { useRef } from "react";
 const projects = [
   {
     number: "01",
-    title: "Coming Soon",
+    title: "APK Gilito",
     description:
-      "This project is currently in development. Check back soon for updates.",
-    tags: ["React", "Next.js"],
-    href: "#",
-    wip: true,
+      "An Android app directory and review platform with fast browsing, clean information architecture, and a polished, fully responsive UI.",
+    tags: ["React", "Next.js", "Tailwind"],
+    href: "https://www.apkgilito.com",
+    wip: false,
   },
   {
     number: "02",
-    title: "Coming Soon",
+    title: "APK Sumal",
     description:
-      "This project is currently in development. Check back soon for updates.",
-    tags: ["TypeScript", "Tailwind"],
-    href: "#",
-    wip: true,
-  },
-  {
-    number: "03",
-    title: "Coming Soon",
-    description:
-      "This project is currently in development. Check back soon for updates.",
-    tags: ["Next.js", "CSS"],
-    href: "#",
-    wip: true,
+      "A multi-category Android app review directory covering casino, prediction, and earning apps — a scalable, content-driven platform built on MDX.",
+    tags: ["Next.js", "Tailwind", "TypeScript"],
+    href: "https://www.apksumal.com",
+    wip: false,
   },
 ];
 
 function ProjectCard({ project, index }) {
-  return (
+  const isLive = project.href && project.href !== "#";
+
+  const card = (
     <motion.article
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -44,15 +37,19 @@ function ProjectCard({ project, index }) {
         ease: [0.22, 1, 0.36, 1],
         delay: index * 0.1,
       }}
-      className="group relative flex flex-col gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 hover:bg-zinc-900/50 transition-all duration-300"
+      className="group relative flex flex-col gap-5 p-6 sm:p-8 rounded-2xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 hover:bg-zinc-900/50 transition-all duration-300 h-full"
     >
       <div className="flex items-start justify-between">
         <span className="text-xs font-mono text-zinc-700 tracking-widest">
           {project.number}
         </span>
-        {project.wip && (
+        {project.wip ? (
           <span className="text-xs font-mono text-zinc-600 tracking-wider px-2 py-0.5 rounded-full border border-zinc-800">
             WIP
+          </span>
+        ) : (
+          <span className="text-xs font-mono text-emerald-700 tracking-wider px-2 py-0.5 rounded-full border border-emerald-900/50">
+            Live
           </span>
         )}
       </div>
@@ -78,6 +75,16 @@ function ProjectCard({ project, index }) {
       </div>
     </motion.article>
   );
+
+  if (isLive) {
+    return (
+      <a href={project.href} target="_blank" rel="noopener noreferrer" className="flex">
+        {card}
+      </a>
+    );
+  }
+
+  return card;
 }
 
 export default function Projects() {
@@ -112,7 +119,7 @@ export default function Projects() {
             transition={{ delay: 0.2 }}
             className="text-sm text-zinc-600 max-w-xs sm:text-right"
           >
-            Projects are being added — this section will be fully populated soon.
+            A selection of things I&apos;ve built and shipped.
           </motion.p>
         </div>
 
